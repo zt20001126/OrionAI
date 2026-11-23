@@ -417,7 +417,9 @@ export function AuthPage({
       <AuthAssistantShowcase onRequireAuth={returnToLoginCard} />
       <HomeCapabilitiesSection onRequireAuth={focusLoginFromCapabilities} />
       <footer className="auth-homepage-footer">
-        <span>{t("ICP备案信息：审核中")}</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+          豫ICP备2026059519号
+        </a>
       </footer>
       {view === "login" && isDemoDialogOpen && (
         <DemoAccountDialog onClose={closeDemoDialog} restoreFocus={restoreAuthFocus} />
