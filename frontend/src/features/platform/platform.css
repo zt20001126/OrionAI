@@ -702,10 +702,22 @@
 }
 
 .platform-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
   padding: 0 var(--space-6) var(--space-4);
   color: var(--color-text-tertiary);
   font-size: var(--font-size-xs);
   text-align: center;
+}
+
+.platform-footer a {
+  color: inherit;
+}
+
+.platform-footer a:hover {
+  color: var(--color-brand);
 }
 
 .market-page {

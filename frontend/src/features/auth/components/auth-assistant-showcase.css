@@ -449,6 +449,14 @@
   text-align: center;
 }
 
+.auth-homepage-footer a {
+  color: inherit;
+}
+
+.auth-homepage-footer a:hover {
+  color: var(--color-brand);
+}
+
 .auth-home-screen {
   min-height: 100vh;
   min-height: 100dvh;

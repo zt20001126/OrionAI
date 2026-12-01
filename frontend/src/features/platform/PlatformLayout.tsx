@@ -77,7 +77,12 @@ export function PlatformLayout({
           {children}
         </main>
         {!isConversationPage && !isResumePage && !isSessionsPage && !isDigitalHumanPage && (
-          <footer className="platform-footer">{t("© OrionAI · 为智能体应用而构建")}</footer>
+          <footer className="platform-footer">
+            <span>{t("© OrionAI · 为智能体应用而构建")}</span>
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
+              豫ICP备2026059519号
+            </a>
+          </footer>
         )}
       </div>
     </div>
