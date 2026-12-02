@@ -486,7 +486,7 @@ function AppContent() {
       return <MemoryTrainingPage onNavigate={navigate} />;
     }
     if (safePathname === platformPaths.cabinModel) {
-      return <CabinModelPage onNavigate={navigate} />;
+      return <CabinModelPage />;
     }
     if (isDigitalHumanPath(safePathname)) {
       return <DigitalHumanPage conversationId={digitalHumanConversationId} onNavigate={navigate} />;

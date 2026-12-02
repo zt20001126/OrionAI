@@ -1,4 +1,71 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>客房与西北角卫生间</title><style>*{box-sizing:border-box}body{margin:0;font-family:'Microsoft YaHei',sans-serif;background:#ebe8e1;color:#30352f}canvas{display:block}#panel{position:absolute;top:20px;left:20px;width:270px;padding:20px;background:#fffffff0;border-radius:14px;box-shadow:0 8px 28px #0002}h1{font-size:19px;margin:0 0 8px}p{font-size:13px;line-height:1.65;color:#61675e}button{border:0;border-radius:7px;padding:9px 12px;margin:3px;background:#405b4d;color:white;cursor:pointer}label{display:block;font-size:13px;margin:10px 3px}#hint{position:absolute;bottom:14px;right:20px;color:#49514a;font-size:12px}@media(max-width:600px){#panel{width:220px;top:10px;left:10px;padding:14px}#hint{bottom:8px}}</style></head><body><div id="panel"><h1>客房与西北角卫生间</h1><p>客房长 5 米、宽 3 米；西侧室外区域长 3.7 米。模型为尺寸示意，墙厚及现场细节需实测核对。</p><button id="dimensions">尺寸俯视</button><button id="facade">一楼正立面</button><button id="bath">卫生间近景</button><button id="reset">重置视角</button><button id="top">俯视</button><button id="west">西侧平台</button><button id="ceiling">室内屋顶</button><label><input id="showDimensions" type="checkbox" checked> 显示尺寸标注</label><label><input id="door" type="checkbox" checked> 打开卫生间推拉门</label><label><input id="cut" type="checkbox"> 剖开卫生间隔墙</label><label><input id="roof" type="checkbox"> 显示屋顶</label><label><input id="walls" type="checkbox" checked> 显示南侧墙体</label><p>拖动旋转 · 右键拖动平移 · 滚轮缩放<br>手机：单指旋转，双指缩放和平移</p></div><div id="hint">示意模型 · 非施工图</div><script>(()=>{/**
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客房与西北角卫生间</title>
+<style>
+:root{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:#111827}
+*{box-sizing:border-box}
+body{margin:0;background:#ebe8e1}
+canvas{display:block}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #bfdbfe;outline-offset:2px}
+#panel-toggle,#panel{position:absolute;top:20px;left:20px;z-index:3}
+#panel-toggle{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;background:#fff;color:#334155;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 4px 12px rgb(15 23 42 / 8%);font-size:14px;font-weight:500}
+#panel-toggle:hover{border-color:#94a3b8;background:#f8fafc}
+#panel-toggle svg{color:#2864f0}
+#panel-toggle[hidden],#panel[hidden]{display:none}
+#panel{width:min(320px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;padding:20px;background:#fff;border:1px solid #e5eaf2;border-radius:12px;box-shadow:0 8px 24px rgb(15 23 42 / 12%)}
+.panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h1{font-size:18px;line-height:1.3;margin:0}
+#panel-close{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-6px -6px 0 0;padding:0;border:0;border-radius:8px;background:transparent;color:#475569}
+#panel-close:hover{background:#f3f4f6}
+p{font-size:13px;line-height:1.6;color:#64748b;margin:12px 0 0}
+h2{margin:20px 0 10px;font-size:14px;line-height:1.5;color:#334155}
+.view-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.view-buttons button{min-height:36px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#334155}
+.view-buttons button:hover{border-color:#94a3b8;background:#f8fafc}
+.settings label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;color:#334155}
+.settings input{width:16px;height:16px;margin:0;accent-color:#2864f0}
+.help{padding-top:12px;border-top:1px solid #e5e7eb}
+@media(max-width:600px){#panel-toggle,#panel{top:10px;left:10px}#panel{width:min(320px,calc(100vw - 20px));max-height:calc(100vh - 20px);padding:16px}}
+</style>
+</head>
+<body>
+<button id="panel-toggle" type="button" aria-expanded="false" aria-controls="panel">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="16" cy="12" r="2" fill="white"/><circle cx="10" cy="17" r="2" fill="white"/></svg>
+展开控制
+</button>
+<section id="panel" aria-labelledby="panel-title" hidden>
+<div class="panel-header"><h1 id="panel-title">客房与西北角卫生间</h1><button id="panel-close" type="button" aria-label="收起控制面板"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/><path d="m19 6-6 6 6 6"/></svg></button></div>
+<p>客房长 5 米、宽 3 米；西侧室外区域长 3.7 米。模型为尺寸示意，墙厚及现场细节需实测核对。</p>
+<h2>视角</h2>
+<div class="view-buttons"><button id="dimensions" type="button">尺寸俯视</button><button id="facade" type="button">一楼正立面</button><button id="bath" type="button">卫生间近景</button><button id="reset" type="button">重置视角</button><button id="top" type="button">俯视</button><button id="west" type="button">西侧平台</button><button id="ceiling" type="button">室内屋顶</button></div>
+<h2>显示设置</h2>
+<div class="settings"><label><input id="showDimensions" type="checkbox" checked>显示尺寸标注</label><label><input id="door" type="checkbox" checked>打开卫生间推拉门</label><label><input id="cut" type="checkbox">剖开卫生间隔墙</label><label><input id="roof" type="checkbox">显示屋顶</label><label><input id="walls" type="checkbox" checked>显示南侧墙体</label></div>
+<p class="help">拖动旋转 · 右键拖动平移 · 滚轮缩放<br>手机：单指旋转，双指缩放和平移</p>
+</section>
+<script>
+const panelToggle = document.getElementById("panel-toggle");
+const panel = document.getElementById("panel");
+const panelClose = document.getElementById("panel-close");
+// 切换控制面板时保留所有模型控件状态，并将焦点移到可见的操作入口。
+panelToggle.addEventListener("click", () => {
+  panel.hidden = false;
+  panelToggle.hidden = true;
+  panelToggle.setAttribute("aria-expanded", "true");
+  panelClose.focus();
+});
+panelClose.addEventListener("click", () => {
+  panel.hidden = true;
+  panelToggle.hidden = false;
+  panelToggle.setAttribute("aria-expanded", "false");
+  panelToggle.focus();
+});
+</script>
+<script>(()=>{/**
  * @license
  * Copyright 2010-2024 Three.js Authors
  * SPDX-License-Identifier: MIT
