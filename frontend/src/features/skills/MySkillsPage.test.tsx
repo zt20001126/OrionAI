@@ -72,6 +72,26 @@ describe("MySkillsPage membership access", () => {
     expect(accessChecks).toHaveLength(2);
   });
 
+  it("checks membership before opening the cabin model", async () => {
+    const cabinSkill = {
+      ...skillList.items[0],
+      code: "cabin_model",
+      name: "小木屋三维模型",
+      type: "tool",
+    };
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
+      String(input) === "/api/v1/users/me/skills"
+        ? jsonResponse({ items: [cabinSkill] })
+        : jsonResponse({ is_member: true }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+    const { onNavigate } = renderPage();
+
+    fireEvent.click(await screen.findByRole("button", { name: "使用" }));
+    await waitFor(() => expect(onNavigate).toHaveBeenCalledWith("/cabin-model"));
+    expect(fetchMock).toHaveBeenCalledWith("/api/v1/users/me/membership/access", expect.anything());
+  });
+
   it("lets a nonmember close the notice without launching the skill", async () => {
     const fetchMock = vi.fn(async (input: RequestInfo | URL) =>
       String(input) === "/api/v1/users/me/skills"

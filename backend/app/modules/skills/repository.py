@@ -45,6 +45,13 @@ MEMORY_TRAINING_TOOL = {
     "type": "tool",
     "status": "published",
 }
+CABIN_MODEL_TOOL = {
+    "code": "cabin_model",
+    "name": "小木屋三维模型",
+    "description": "查看小木屋三维模型，切换视角并查看尺寸。",
+    "type": "tool",
+    "status": "published",
+}
 DIGITAL_HUMAN = {
     "code": "digital_human",
     "name": "Orion 助手",
@@ -326,6 +333,27 @@ def ensure_memory_training_tool_skill(session: Session) -> None:
             session.scalar(select(Skill.id).where(Skill.code == MEMORY_TRAINING_TOOL["code"]))
             is None
         ):
+            session.add(Skill(**values))
+        session.commit()
+        return
+    session.execute(statement)
+    session.commit()
+
+
+def ensure_cabin_model_tool_skill(session: Session) -> None:
+    """幂等发布小木屋模型；输入数据库会话，不覆盖已有配置；由应用生命周期调用。"""
+    values = CABIN_MODEL_TOOL.copy()
+    dialect_name = session.get_bind().dialect.name
+    if dialect_name == "postgresql":
+        statement = postgresql_insert(Skill).values(**values).on_conflict_do_nothing(
+            index_elements=[Skill.code]
+        )
+    elif dialect_name == "sqlite":
+        statement = sqlite_insert(Skill).values(**values).on_conflict_do_nothing(
+            index_elements=[Skill.code]
+        )
+    else:
+        if session.scalar(select(Skill.id).where(Skill.code == values["code"])) is None:
             session.add(Skill(**values))
         session.commit()
         return

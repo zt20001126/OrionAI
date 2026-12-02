@@ -41,6 +41,7 @@ from app.modules.resume.schemas import ResumeResponse, ResumeSaveRequest
 from app.modules.resume.service import ResumeApplicationService
 from app.modules.skills.errors import SkillsError
 from app.modules.skills.repository import (
+    ensure_cabin_model_tool_skill,
     ensure_digital_human_skill,
     ensure_general_chat_skill,
     ensure_image_agent_skill,
@@ -78,6 +79,7 @@ def create_agent_lifespan(
                     ensure_resume_assistant_skill(session)
                     ensure_reminder_tool_skill(session)
                     ensure_memory_training_tool_skill(session)
+                    ensure_cabin_model_tool_skill(session)
                     ensure_digital_human_skill(session)
                     ensure_tourism_insight_skill(session)
                 except SQLAlchemyError:

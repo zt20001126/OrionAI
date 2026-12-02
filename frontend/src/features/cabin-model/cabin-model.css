@@ -1,0 +1,37 @@
+.cabin-model {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+}
+
+.cabin-model__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cabin-model__header h1 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.cabin-model__viewer {
+  width: 100%;
+  height: max(600px, calc(100vh - 180px));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+@media (max-width: 560px) {
+  .cabin-model {
+    padding: var(--space-4);
+  }
+
+  .cabin-model__header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
