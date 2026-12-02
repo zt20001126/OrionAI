@@ -11,6 +11,7 @@ const RUNNABLE_SKILL_CODES = new Set([
   "resume_assistant",
   "reminder",
   "memory_training",
+  "cabin_model",
   "digital_human",
   "tourism_insight",
 ]);
@@ -66,6 +67,11 @@ export async function launchSkill(
   }
   if (skill.code === "memory_training") {
     onNavigate(platformPaths.memoryTraining);
+    return;
+  }
+
+  if (skill.code === "cabin_model") {
+    onNavigate(platformPaths.cabinModel);
     return;
   }
 

@@ -10,6 +10,7 @@ export const platformPaths = {
   reminders: "/reminders",
   reminderCreate: "/reminders/new",
   memoryTraining: "/memory-training",
+  cabinModel: "/cabin-model",
   digitalHuman: "/digital-human",
   tourismInsight: "/tourism-insight",
   settings: "/settings",
