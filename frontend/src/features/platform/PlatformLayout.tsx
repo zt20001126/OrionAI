@@ -36,6 +36,7 @@ export function PlatformLayout({
     pathname === platformPaths.chat || pathname.startsWith(`${platformPaths.chat}/`);
   const isSessionsPage = pathname === platformPaths.sessions;
   const isResumePage = pathname === platformPaths.resume;
+  const isCabinModelPage = pathname === platformPaths.cabinModel;
   const isDigitalHumanPage = isDigitalHumanPath(pathname);
   const [sidebarPreference, setSidebarPreference] = useState(readSidebarPreference);
   const sidebarCollapsed = sidebarPreference ?? isResumePage;
@@ -52,7 +53,7 @@ export function PlatformLayout({
 
   return (
     <div
-      className={`platform-shell${sidebarCollapsed ? " is-sidebar-collapsed" : ""}${isConversationPage ? " platform-shell--conversation" : ""}${isResumePage ? " platform-shell--resume" : ""}${isSessionsPage ? " platform-shell--sessions" : ""}${isDigitalHumanPage ? " platform-shell--digital-human" : ""}`}
+      className={`platform-shell${sidebarCollapsed ? " is-sidebar-collapsed" : ""}${isConversationPage ? " platform-shell--conversation" : ""}${isResumePage ? " platform-shell--resume" : ""}${isSessionsPage ? " platform-shell--sessions" : ""}${isDigitalHumanPage ? " platform-shell--digital-human" : ""}${isCabinModelPage ? " platform-shell--cabin-model" : ""}`}
     >
       <PlatformSidebar
         account={account}
@@ -68,15 +69,15 @@ export function PlatformLayout({
       />
 
       <div
-        className={`platform-main${isConversationPage ? " platform-main--conversation" : ""}${isResumePage ? " platform-main--resume" : ""}${isSessionsPage ? " platform-main--sessions" : ""}${isDigitalHumanPage ? " platform-main--digital-human" : ""}`}
+        className={`platform-main${isConversationPage ? " platform-main--conversation" : ""}${isResumePage ? " platform-main--resume" : ""}${isSessionsPage ? " platform-main--sessions" : ""}${isDigitalHumanPage ? " platform-main--digital-human" : ""}${isCabinModelPage ? " platform-main--cabin-model" : ""}`}
       >
         <AmbientBackground mode="app" />
         <main
-          className={`platform-content${isConversationPage ? " platform-content--conversation" : ""}${isResumePage ? " platform-content--resume" : ""}${isSessionsPage ? " platform-content--sessions" : ""}${isDigitalHumanPage ? " platform-content--digital-human" : ""}`}
+          className={`platform-content${isConversationPage ? " platform-content--conversation" : ""}${isResumePage ? " platform-content--resume" : ""}${isSessionsPage ? " platform-content--sessions" : ""}${isDigitalHumanPage ? " platform-content--digital-human" : ""}${isCabinModelPage ? " platform-content--cabin-model" : ""}`}
         >
           {children}
         </main>
-        {!isConversationPage && !isResumePage && !isSessionsPage && !isDigitalHumanPage && (
+        {!isConversationPage && !isResumePage && !isSessionsPage && !isDigitalHumanPage && !isCabinModelPage && (
           <footer className="platform-footer">
             <span>{t("© OrionAI · 为智能体应用而构建")}</span>
             <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">
