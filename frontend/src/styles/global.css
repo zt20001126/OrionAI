@@ -437,11 +437,20 @@ button {
   }
 }
 
+.product-site-name {
+  max-width: 100%;
+  margin: 0;
+  color: var(--color-text);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+}
+
 .product-title {
   max-width: 100%;
   margin: 0;
   color: var(--color-text-label);
-  font-size: clamp(19px, 2vw, 26px);
+  font-size: clamp(16px, 1.5vw, 20px);
   font-weight: 550;
   letter-spacing: 0.12em;
   line-height: var(--line-height-tight);
@@ -1292,7 +1301,7 @@ button {
   }
 
   .product-title {
-    font-size: clamp(18px, 2.2vw, 23px);
+    font-size: clamp(16px, 1.8vw, 20px);
   }
 }
 
@@ -1329,7 +1338,7 @@ button {
   }
 
   .product-title {
-    font-size: clamp(18px, 3.4vw, 22px);
+    font-size: clamp(16px, 3vw, 20px);
   }
 
   .auth-panel {
@@ -1378,7 +1387,7 @@ button {
   }
 
   .product-title {
-    font-size: clamp(17px, 5vw, 20px);
+    font-size: clamp(16px, 4vw, 18px);
     letter-spacing: 0.08em;
   }
 
