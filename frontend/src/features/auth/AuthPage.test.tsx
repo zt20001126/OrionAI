@@ -33,6 +33,7 @@ describe("AuthPage", () => {
 
     const productPanel = screen.getByRole("complementary", { name: "探索 AI 的更多可能" });
     expect(productPanel).toHaveTextContent("OrionAI");
+    expect(within(productPanel).getByText("技术开发测试小站")).toBeInTheDocument();
     expect(
       within(productPanel).getByRole("heading", { name: "探索 AI 的更多可能" }),
     ).toBeInTheDocument();

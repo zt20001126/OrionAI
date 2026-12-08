@@ -24,6 +24,7 @@ export function ProductIntro({ onLogoClick }: ProductIntroProps) {
           </svg>
         </button>
 
+        <p className="product-site-name">技术开发测试小站</p>
         <h1 className="product-title" id="product-title">
           {t("探索 AI 的更多可能")}
         </h1>
